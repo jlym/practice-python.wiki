@@ -29,6 +29,8 @@ Password
 [Sign in]
 ```
 
-Log in using your IAM user name, **jaclyn** and your password.
+Log in using your IAM user name, **jaclyn**, and your password.
 
 You should then be redirected into the IDE.  If not, you can navigate to the IDE from the Console by searching for Cloud9, and selecting **Open IDE** on the Jackie Python environment.
+
+
