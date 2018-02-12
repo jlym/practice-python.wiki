@@ -104,3 +104,8 @@ Changes to be committed:
         new file:   ch2num1.py
 ```
 
+After we've staged all files to include in the commit, we create the commit by running `git commit`
+
+```
+$ git commit -m "Implement chapter 2, problem 1"
+```
