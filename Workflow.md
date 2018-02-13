@@ -67,43 +67,55 @@ hello world
 
 # Committing Changes
 
-When you're done a problem, or reached a stopping point you should commit your changes, and push them to Github.
+When you're done a problem, or reached a stopping point you should commit your changes, and push them to Github.  The process consists of the following steps:
 
-To make a commit, you have to tell git what files you want to include.  You can see what files are available using `git status`
+1. Tell git the files that you want to include within the commit.  This is called **staging**.
+2. Create a local commit.
+3. Push your commit to Github.
 
-```
-$ pwd
-/home/ec2-user/environment/practice-python/hw/week2
+## Listing Changes
 
-$ ls
-ch2num1.py
-
-$ git status
-On branch master
-Untracked files:
-  (use "git add <file>..." to include in what will be committed)
-
-        ../
-```
-
-Git is telling us that our directory is not in the repository.  We can tell git that we'd like to include it in the commit by running `git add`
-
-```
-$ git add ..
-```
-
-Now we can run `git status` to see that the directory and its contents are **staged**, to be included in the next commit.
+You can run `git status` to get a summary of the uncommitted changes in your working copy.
 
 ```
 $ git status
+
 On branch master
 Your branch is up-to-date with 'origin/master'.
 Changes to be committed:
   (use "git reset HEAD <file>..." to unstage)
 
-        new file:   ch2num1.py
+        new file:   hw/week2/ch2num1.py
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git checkout -- <file>..." to discard changes in working directory)
+
+        modified:   README.md
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+
+        problems.md
+        tests/
 ```
 
+`git status` groups files in three sections:
+
+1. Changes that have been staged, and will be included in the next commit.  This can include new files that are to be added, modified files and files that are to be deleted.  In this case, `hw/week2/ch2num1.py` is a new file that has been staged.
+2. Files that exist in the repository, but have been modified.  In this case, `README.md` has been modified, but is not staged.
+3. Files that have been created in the working directory, but are not part of the repository.  In this case, `problems.md` is a new file that doesn't exist in the repository, and has not been staged.
+
+## Staging Changes
+
+Use `git add` to stage changes.
+
+E.g. 
+```sh
+$ git add README.md
+```
+
+## Create the commit 
 After we've staged all files to include in the commit, we create the commit by running `git commit`
 
 ```
